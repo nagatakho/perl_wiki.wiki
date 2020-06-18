@@ -73,14 +73,19 @@ foreach my $each (/$array)
 my $array=[1,2,3];
 for(my $i; $i< scalar(\$array); $i++)
 {
-    my $each = 
+    my $each = $array->[$i];
     print "$each\n";
 }
+# [output]
+# 1
+# 2
+# 3
+```
 
 e.g. ハッシュの初期化と出力
 ```perl
-my $hash=('title' => 'Kokoro', 'author' => 'Natsume Soseki')
-foreach my $key (keys /$hash)
+my $hash=('title' => 'Kokoro', 'author' => 'Natsume Soseki'); # ハッシュをいきなりリファレンスとして宣言&初期化
+foreach my $key (keys(/$hash))
 {
     print "$key:";
     my $value = $hash->{$key};
