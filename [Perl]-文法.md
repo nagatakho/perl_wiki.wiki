@@ -38,10 +38,14 @@ print $element;
 # 1
 ```
 
-e.g. ハッシュをリファレンスとして保持し、リファレンスからハッシュのキーとバリューを取得。
+e.g. ハッシュをリファレンスとして保持し、リファレンスからハッシュの特定のキーのバリューを取得。
 ```perl
 my %hash = ('title' => 'Kokoro', 'author' => 'Natsume Soseki'); # ハッシュの宣言&初期化
-
+my $ref = \@hash; # \演算子でハッシュのリファレンスを取得して変数$refに格納。
+my $value = $ref->{'title'}; # ->{'title'}で、ハッシュのリファレンスからキー'title'に対するバリューを取得。
+print $value;
+# [output]
+# Kokoro
 ```
 
 e.g. スカラの初期化と出力
