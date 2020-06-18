@@ -59,7 +59,7 @@ print $var;
 e.g. 配列の初期化と出力
 ```perl
 my $array=[1,2,3]; # 配列をいきなりリファレンスとして宣言&初期化
-foreach my $each (/$array)
+foreach my $each (\$array)
 {
     # リファレンスから順次、配列の要素を取得。
     print "$each\n";
@@ -85,7 +85,7 @@ for(my $i; $i< scalar(\$array); $i++)
 e.g. ハッシュの初期化と出力
 ```perl
 my $hash=('title' => 'Kokoro', 'author' => 'Natsume Soseki'); # ハッシュをいきなりリファレンスとして宣言&初期化
-foreach my $key (keys(/$hash))
+foreach my $key (keys(\$hash))
 {
     print "$key:";
     my $value = $hash->{$key};
