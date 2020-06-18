@@ -76,7 +76,7 @@ Perl Debugというプラグインをインストールする必要がある。
 ```
 $ cpan install PadWalker
 ```
-でPadwalkerモジュールをインストールする。
+でPadWalkerモジュールをインストールする。
 
 2. Visual Studio CodeでPerl Debugというプラグインをインストール
 
