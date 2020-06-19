@@ -24,6 +24,77 @@ my $変数名 = 値;
 ```
 my ではなく our を使うと、グローバル変数になる。
 
+## 文字列
+### 文字列の定義方法
+文字列は、文字列をシングルクォーテーションまたはダブルクォーテーションで囲むことで定義できる。
+
+e.g. 文字列の変数宣言と初期化
+```perl
+my $string1 = '文字列1';
+my $string2 = "文字列2";
+```
+
+シングルクォーテーションでは、中身の文字はそのまま文字列とみなされる。
+一方で、ダブルクォーテーションでは、中身の文字の中に$で始まる変数が含まれていると、その変数を文字列に展開した後の文字列を最終的な文字列とみなす。
+
+e.g. シングルクォーテーションとダブルクォーテーションで文字列を定義した時の違い
+```perl
+my $string = 'This is my string.';
+my $single_quotated_str = '$string'; # シングルクォーテーションを使用。$stringは展開されない。
+my $double_quotated_str = "$string"; # ダブルクォーテーションを使用。$stringは展開され、This is my string.になる。
+print $single_quotated_str;
+print "\n"; # 改行する。
+print $double_quotated_str;
+# [output]
+# $string
+# This is my string.
+```
+
+### 文字列のエスケープ処理
+#### シングルクォーテーションを使う場合
+文字列をシングルクォーテーションを使って定義する場合、シングルクォーテーション自体も文字列の中に入っていると、
+Perlはうまくそれらを区別できない。
+
+e.g. シングルクォーテーションの誤った使い方
+```perl
+my $string = 'I don't like single quotations.';
+```
+Perlは'I don'までを文字列の定義部分とみなすので、コンパイルエラーが出てしまう。
+
+このように、シングルクォーテーションの中でシングルクォーテーションを使いたい時には、
+バックスラッシュ\でエスケープする必要がある。
+
+e.g. シングルクォーテーションを正しくエスケープした使い方
+```perl
+my $string = 'I don\'t like single quotations.';
+print $string;
+# [output]
+# I don't like single quotations.
+```
+
+#### ダブルクォーテーションを使う場合
+文字列をダブルクォーテーションを使って定義する場合、ダブルクォーテーション自体、または変数ではない$が文字列に入っていると、
+Perlはそれらを正しく解釈できない。
+
+e.g. ダブルクォーテーションと$の誤った使い方
+```perl
+my $string = "Definition: $b means "book title" and $a means "author"";
+```
+Perlは$bと$aを変数として解釈し展開しようとするが、
+変数$bも$aも定義されていないので、コンパイルエラーが出てしまう。
+また、Perlは"Definition: $b means "までを文字列の定義部分とみなすので、コンパイルエラーが出てしまう。
+
+e.g. ダブルクォーテーションと$を正しくエスケープした使い方
+```perl
+my $string = "Definition: \$b means \"book title\" and \$a means \"author\"";
+print $string;
+# [output]
+# Definition: $b means "book title" and $a means "author"
+```
+
+変数展開以外にも、バックスラッシュ\の後ろに決まった文字があると、
+Perlはそれを解釈して特殊な展開を行う。
+
 ## リファレンスを使った統一的な変数の取り扱い
 
 個人的には、配列もハッシュも、「リファレンス」としてスカラ変数と同じように、  
