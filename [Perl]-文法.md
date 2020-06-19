@@ -40,8 +40,8 @@ print $element;
 
 e.g. ハッシュをリファレンスとして保持し、リファレンスからハッシュの特定のキーのバリューを取得。
 ```perl
-my %hash = ('title' => 'Kokoro', 'author' => 'Natsume Soseki'); # ハッシュの宣言&初期化
-my $ref = \@hash; # \演算子でハッシュのリファレンスを取得して変数$refに格納。
+my %hash = ('author' => 'Natsume Soseki', 'title' => 'Kokoro'); # ハッシュの宣言&初期化
+my $ref = \%hash; # \演算子でハッシュのリファレンスを取得して変数$refに格納。
 my $value = $ref->{'title'}; # ->{'title'}で、ハッシュのリファレンスからキー'title'に対するバリューを取得。
 print $value;
 # [output]
@@ -58,10 +58,11 @@ print $var;
 
 e.g. 配列の初期化と出力
 ```perl
-my $array=[1,2,3]; # 配列をいきなりリファレンスとして宣言&初期化
-foreach my $each (\$array)
+my $array = [1,2,3]; # 配列をいきなりリファレンスとして宣言&初期化
+foreach my $each (@$array)
 {
     # リファレンスから順次、配列の要素を取得。
+    # 配列のリファレンスの頭に@を付けることで、配列を取得できる。
     print "$each\n";
 }
 # [output]
@@ -71,8 +72,9 @@ foreach my $each (\$array)
 ```
 ```perl
 my $array=[1,2,3];
-for(my $i; $i< scalar(\$array); $i++)
+for(my $i; $i< scalar(@$array); $i++)
 {
+    # scalar関数により、配列の要素数を取得できる。
     my $each = $array->[$i];
     print "$each\n";
 }
@@ -84,14 +86,15 @@ for(my $i; $i< scalar(\$array); $i++)
 
 e.g. ハッシュの初期化と出力
 ```perl
-my $hash=('title' => 'Kokoro', 'author' => 'Natsume Soseki'); # ハッシュをいきなりリファレンスとして宣言&初期化
-foreach my $key (keys(\$hash))
+my $hash = {'author' => 'Natsume Soseki', 'title' => 'Kokoro'}; # ハッシュをいきなりリファレンスとして宣言&初期化
+foreach my $key (keys(%$hash))
 {
+    # keys関数により、ハッシュの全てのキーを配列として取得できる。
     print "$key:";
     my $value = $hash->{$key};
     print "$value\n";
 }
 # [output]
-# title:Kokoro
 # author:Natsume Soseki
+# title:Kokoro
 ```
