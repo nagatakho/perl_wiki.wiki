@@ -96,10 +96,12 @@ print $string;
 Perlはそれを解釈して特殊な展開を行う。
 
 ## リファレンスを使った統一的な変数の取り扱い
-
 個人的には、配列もハッシュも、「リファレンス」としてスカラ変数と同じように、  
 $変数名  
 に格納するよう統一するのが便利。
+こうすると、配列のリファレンスは[]で定義し、
+ハッシュのリファレンスは{}で定義できるので、Pythonなど他の言語と近い文法で定義できる。
+また、多次元配列や配列とハッシュが複雑に入れ子になった配列やハッシュも違和感なく使えるようになる。
 
 e.g. 配列をリファレンスとして保持し、リファレンスから配列の要素を取得。
 ```perl
@@ -173,3 +175,62 @@ foreach my $key (keys(%$hash))
 # author:Natsume Soseki
 # title:Kokoro
 ```
+
+e.g. 2次元配列
+```perl
+my $array =
+[
+    [ 11, 12, 13 ],
+    [ 21, 22, 23 ]
+];
+foreach my $each (@$array)
+{
+    foreach my $element (@$each)
+    {
+        print "$element\n";
+    }
+}
+# [output]
+# 11
+# 12
+# 13
+# 21
+# 22
+# 23
+```
+
+e.g. 本のリスト
+```perl
+my $book_list =
+[
+    {
+        'title' => 'Kokoro',
+        'author' => 'Natsume soseki'
+    },
+    {
+        'title' => 'Kumo no Ito',
+        'author' => 'Akutagawa Ryunosuke'
+    }
+];
+foreach $book (@$book_list)
+{
+    foreach $key (sort(keys(%$book)))
+    {
+        # sort関数を使うと、配列の値が昇順でソートされる。
+        my $value = $book ->{$key};
+        print "$key:";
+        print "$value\n";
+    }
+    print "\n"; # 空行
+}
+# [output]
+# author:Natsume soseki
+# title:Kokoro
+# 
+# author:Akutagawa Ryunosuke
+# title:Kumo no Ito
+# 
+```
+
+
+
