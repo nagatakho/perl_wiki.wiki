@@ -45,14 +45,14 @@ our $LUCKY_NUMBER = 7;
 ```perl
 use FindBin; # FindBinモジュールの読み込み
 use lib "$FindBin::Bin/../lib"; # 読み込みたいモジュールのルートディレクトリのパス(/lib/)をライブラリパスに追加する。$FindBin::Binはこのファイルの存在するディレクトリを指す変数。
-use Local/Module/MyModule; # Local/Module/MyModule.pmモジュールの読み込み。/lib/ディレクトリがライブラリパスに追加済みなので、Local/Module/MyModule.pmファイルを使用できる。
+use Local::Module::MyModule; # Local::Module::MyModuleモジュールの読み込み。/lib/ディレクトリがライブラリパスに追加済みなので、Local/Module/MyModule.pmファイルを使用できる。
 
 my $result = Local::Module::Mymodule::add_one(2); # Local/Module/MyModule.pmモジュールのadd_one関数の呼び出し
 print $result;
 # [output]
 # 3
 
-my $lucky_num = Local::Module::Mymodule::LUCKY_NUMBER; # Local/Module/MyModule.pmモジュールのグローバル変数LUCKY_NUMBERの呼び出し
+my $lucky_num = $Local::Module::Mymodule::LUCKY_NUMBER; # Local/Module/MyModule.pmモジュールのグローバル変数LUCKY_NUMBERの呼び出し
 print $lucky_num;
 # [output]
 # 7
