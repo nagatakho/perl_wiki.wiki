@@ -20,8 +20,12 @@ e.g. モジュール用のディレクトリ構造の具体例
    └─ test_MyModule.t
 ```
 
-.tファイルには、テスト対象のモジュールファイルの配置場所を教えてあげる必要がある。
-.tファイルに以下のコードを追加することで、.tファイルはテスト対象のモジュールファイルを見つけて使用することができるようになる。
+/t/test_MyModule.tファイルには、テスト対象のモジュールファイルの配置場所/lib/Local/Module/MyModule.pmを教えてあげる必要がある。
+/t/test_MyModule.tファイルにテスト対象のモジュールの読み込み宣言を記述することで、.tファイルはテスト対象のモジュールファイルを見つけて使用することができるようになる。
+テストは、以下のようにテストファイルを呼び出せば実行される。
+```
+$ perl ./t/test_MyModule.t
+```
 
 e.g. /t/test_MyModule.tファイルで/lib/Local/Module/MyModule.pmファイルを使用できるようにする。  
 /lib/Local/Module/MyModule.pmファイル
@@ -47,6 +51,8 @@ use FindBin; # FindBinモジュールの読み込み
 use lib "$FindBin::Bin/../lib"; # 読み込みたいモジュールのルートディレクトリのパス(/lib/)をライブラリパスに追加する。$FindBin::Binはこのファイルの存在するディレクトリを指す変数。
 use Local::Module::MyModule; # Local::Module::MyModuleモジュールの読み込み。/lib/ディレクトリがライブラリパスに追加済みなので、Local/Module/MyModule.pmファイルを使用できる。
 
+use Test::more; # テスト用のモジュールの読み込み
+
 my $result = Local::Module::Mymodule::add_one(2); # Local/Module/MyModule.pmモジュールのadd_one関数の呼び出し
 print $result;
 # [output]
@@ -56,4 +62,9 @@ my $lucky_num = $Local::Module::Mymodule::LUCKY_NUMBER; # Local/Module/MyModule.
 print $lucky_num;
 # [output]
 # 7
+
+is($lucky_num, 7); # 値のテスト。この場合は合格なので、テスト実行時にはOKと出る。
+
+done_testing(); # テストが正しく最後まで完了したか確認するために必要。全てのテストが終わった位置に書く。
+
 ```
